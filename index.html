@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 品牌能見度研究總覽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a formal research record opened from a QR code at a booth, read by professors and visitors
+   IDEA a research archive index: pick a section, then read it as a numbered set of tables and notes
+   PICTURE no graphics; the evidence is the tables themselves, three-line academic table style
+   COLOUR paper #fbfaf7, ink #1f1b18, rule #d9d3cb, one accent #8a3b12 for links and section numbers
+   TYPE Noto Serif TC for titles, Noto Sans TC for body and tables, tabular numerals
+   LAYOUT home: header + 5 category rows; detail: fixed category bar, one section at a time, prev/next at the end */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#171513);--paper:light-dark(#ffffff,#201d1a);--ink:light-dark(#1f1b18,#ece6df);--soft:light-dark(#5f5750,#b3aaa0);--rule:light-dark(#d9d3cb,#3d3832);--ac:light-dark(#8a3b12,#e9925f);--hl:light-dark(#f6efe7,#2a2420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:"Noto Serif TC","Noto Sans TC",serif;text-wrap:balance}
+h1{font-size:clamp(26px,4.2vw,36px);line-height:1.25;margin:0 0 8px}
+h2{font-size:clamp(22px,3.2vw,28px);line-height:1.3;margin:0 0 4px}
+h3{font-size:18px;line-height:1.4;margin:30px 0 8px}
+p{margin:0 0 12px}
+a{color:var(--ac)}
+.num{font-variant-numeric:tabular-nums}
+header.site{border-bottom:1px solid var(--rule);background:var(--paper)}
+header.site .wrap{padding-top:28px;padding-bottom:22px}
+.kicker{font-size:14px;color:var(--soft);letter-spacing:.04em;margin-bottom:6px}
+.sub{color:var(--soft);margin:0}
+dl.info{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:16px 0 0;font-size:15px}
+dl.info dt{color:var(--soft)}dl.info dd{margin:0}
+/* home categories */
+.cats{list-style:none;margin:24px 0 40px;padding:0;border-top:1px solid var(--rule)}
+.cats a{display:grid;grid-template-columns:3em minmax(0,1fr) 1.5em;gap:12px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);min-height:64px}
+.cats a:hover,.cats a:focus-visible{background:var(--hl)}
+.cats .n{font-family:"Noto Serif TC",serif;font-size:22px;color:var(--ac);font-weight:700}
+.cats b{display:block;font-size:19px}
+.cats span.d{display:block;font-size:14px;color:var(--soft)}
+.cats .go{color:var(--soft);font-size:20px}
+.hint{font-size:14px;color:var(--soft);margin-top:24px}
+/* detail */
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+.bar a{flex:none;text-decoration:none;color:var(--soft);font-size:15px;padding:8px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+.bar a:hover{background:var(--hl)}
+.bar a[aria-current=page]{color:var(--ink);font-weight:700;background:var(--hl)}
+.bar a.home{color:var(--ac)}
+.page{padding:28px 0 48px}
+.page .lead{color:var(--soft);margin-bottom:8px}
+.page[hidden],.home-view[hidden],.bar[hidden]{display:none}
+/* tables */
+figure.t{margin:14px 0 22px}
+figure.t figcaption{font-weight:700;font-size:15px;margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;background:var(--paper)}
+thead th{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);font-weight:700;text-align:left;padding:8px 10px;white-space:nowrap}
+tbody td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+td.r,th.r{text-align:right;white-space:nowrap}
+.tn{font-size:13px;color:var(--soft);margin-top:6px}
+ol.plain,ul.plain{margin:0 0 12px;padding-left:1.4em}
+ol.plain li,ul.plain li{margin-bottom:6px}
+.pn{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);margin-top:36px;padding-top:16px;font-size:15px}
+.pn a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.refs p{font-size:14px;padding-left:2em;text-indent:-2em;margin-bottom:6px}
+.status{font-size:13px;color:var(--soft);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+footer{border-top:1px solid var(--rule);font-size:13px;color:var(--soft);padding:16px 0 28px}
+@media(max-width:600px){
+  table{font-size:14px}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--rule)}
+  .stack tbody tr:last-child{border-bottom:2px solid var(--ink)}
+  .stack td{border:0;padding:2px 0}
+  .stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--soft)}
+  .stack td.r{text-align:left}
+  .stack{border-top:2px solid var(--ink)}
+}
+</style>
+</head>
+<body>
+
+<header class="site"><div class="wrap">
+  <div class="kicker">專題製作（115-1）研究總覽</div>
+  <h1>AI 搜尋時代下，品牌能見度要怎麼量才準？</h1>
+  <p class="sub">生成式 AI 品牌能見度的信度、效度與跨平台可比較性：以雙北咖啡店為例</p>
+  <dl class="info">
+    <dt>研究者</dt><dd>謝佳佑</dd>
+    <dt>指導老師</dt><dd>戴敏育 老師</dd>
+    <dt>系所</dt><dd>國立臺北大學 數位行銷學士學位學程</dd>
+  </dl>
+</div></header>
+
+<nav class="bar" hidden aria-label="分類"><div class="wrap">
+  <a class="home" href="#">← 總覽</a>
+  <a href="#abstract">1 研究摘要</a>
+  <a href="#method">2 研究方法</a>
+  <a href="#results">3 研究結果</a>
+  <a href="#discussion">4 討論與限制</a>
+  <a href="#resources">5 完整資料</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="home-view" id="home">
+  <ul class="cats">
+    <li><a href="#abstract"><span class="n">1</span><span><b>研究摘要</b><span class="d">為什麼做這個研究、要回答哪些問題、得到什麼結果</span></span><span class="go">›</span></a></li>
+    <li><a href="#method"><span class="n">2</span><span><b>研究方法</b><span class="d">樣本怎麼選、怎麼問 AI、用哪些指標、建議的測量步驟</span></span><span class="go">›</span></a></li>
+    <li><a href="#results"><span class="n">3</span><span><b>研究結果</b><span class="d">要問幾次、換平台差多少、AI 判讀準不準、雙北咖啡店概況</span></span><span class="go">›</span></a></li>
+    <li><a href="#discussion"><span class="n">4</span><span><b>討論與限制</b><span class="d">和現有做法的比較、本研究的限制、未來方向</span></span><span class="go">›</span></a></li>
+    <li><a href="#resources"><span class="n">5</span><span><b>完整資料</b><span class="d">完整簡報、互動遊戲、書面報告、參考文獻</span></span><span class="go">›</span></a></li>
+  </ul>
+  <p class="hint">點選上方分類查看內容。</p>
+</section>
+
+<!-- 1 ABSTRACT -->
+<section class="page" id="abstract" hidden>
+  <h2>1　研究摘要</h2>
+
+  <h3>1.1　研究背景</h3>
+  <p>越來越多消費者會直接問生成式 AI「推薦哪家店」，市面上也出現了測量「AI 品牌能見度」的工具。但 AI 的回答每次都不一樣：同一個問題再問一次，推薦名單只有 30～48% 相同。因此，只根據一次回答算出來的能見度可能並不可靠；不同 AI 平台的數字能不能互相比較，目前也缺乏實證。</p>
+  <p>國外研究發現，多數在地小店從未被 AI 推薦，例如峇里島餐飲業 85.6%（Pitenin, 2026）、美國與澳洲商家 69.5%（House, 2026）、美國餐廳 47.5%（Chen et al., 2026）。這些研究關心的是「哪些店沒被推薦」；本研究更進一步，檢驗這類能見度數字本身是否可信。</p>
+
+  <h3>1.2　研究問題與主要發現</h3>
+  <figure class="t"><figcaption>表 1-1　研究問題與主要發現</figcaption>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>研究問題</th><th>要回答的問題</th><th>主要發現</th></tr></thead>
+    <tbody>
+      <tr><td data-l="研究問題">主問題</td><td data-l="要回答的問題">AI 品牌能見度的數字可信嗎？</td><td data-l="主要發現">要同時做到三件事，數字才可信：每題問足夠次數、各平台分開計算、判讀結果經過驗證</td></tr>
+      <tr><td data-l="研究問題">RQ1 信度</td><td data-l="要回答的問題">同一題要問幾次，結果才穩定？</td><td data-l="主要發現">只問 1 次，信度僅 0.30～0.46；每題在每個平台問 5～10 次，信度可達 0.7～0.9</td></tr>
+      <tr><td data-l="研究問題">RQ2 跨平台可比較性</td><td data-l="要回答的問題">換個問法、換個 AI 平台，結果差多少？</td><td data-l="主要發現">換平台後名單只有 13% 相同，差異比重問和換問法都大；不同平台的數字不宜直接比較</td></tr>
+      <tr><td data-l="研究問題">RQ3 效度</td><td data-l="要回答的問題">AI 判讀的結果對不對？AI 推薦的店真的存在嗎？</td><td data-l="主要發現">兩個判讀模型有 94.7% 一致（κ = 0.744），人工複查「不推薦」判讀 96.7% 正確；抽查的推薦店中，80% 確實存在且資訊正確</td></tr>
+      <tr><td data-l="研究問題">應用</td><td data-l="要回答的問題">雙北咖啡店在 AI 上的能見度如何？</td><td data-l="主要發現">124 家核心店中，68.5% 從來沒有被任何一個平台推薦過</td></tr>
+    </tbody>
+  </table></div></figure>
+
+  <h3>1.3　研究定位</h3>
+  <p>本研究的目的是建立並檢驗一套測量 AI 品牌能見度的方法，而不是做一個和市售生成式引擎最佳化（GEO）工具競爭的產品；這套方法也能用來檢驗市售工具的數字是否可信。</p>
+  <p>在概念上，本研究區分「消費者心中的品牌知名度」（包含回想與辨識，Keller, 1993）和「AI 回答中的品牌能見度」。本研究測量的是 AI 的「回想」：在問題不提店名的情況下，AI 會不會主動推薦這家店。研究以雙北咖啡店為測試對象，結論只適用於咖啡店。</p>
+
+  <div class="pn"><a href="#">← 總覽</a><a href="#method">2 研究方法 →</a></div>
+</section>
+
+<!-- 2 METHOD -->
+<section class="page" id="method" hidden>
+  <h2>2　研究方法</h2>
+
+  <h3>2.1　樣本建立</h3>
+  <figure class="t"><figcaption>表 2-1　樣本建立流程</figcaption>
+  <div class="scroll"><table>
+    <thead><tr><th>階段</th><th>做法</th><th class="r">家數</th></tr></thead>
+    <tbody>
+      <tr><td>母體名單</td><td>雙北營業登記資料中的咖啡店</td><td class="r">2,834</td></tr>
+      <tr><td>抽樣查核</td><td>隨機抽出後，逐家人工確認</td><td class="r">360</td></tr>
+      <tr><td>核心店</td><td>確認仍在營業、確實是咖啡店，且有內用座位</td><td class="r">124</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tn">註：360 家依臺北核心、臺北外圍、新北都會、新北非都會四類地區分層，各抽 90 家；題目則涵蓋雙北全部 41 個行政區。</p></figure>
+
+  <h3>2.2　提問與判讀設定</h3>
+  <figure class="t"><figcaption>表 2-2　提問與判讀設定</figcaption>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>項目</th><th>設定</th></tr></thead>
+    <tbody>
+      <tr><td data-l="項目">回答平台</td><td data-l="設定">Claude（Claude Sonnet 5.5）與 OpenAI（GPT-6.1 Sol），皆透過 API 提問</td></tr>
+      <tr><td data-l="項目">搜尋與位置</td><td data-l="設定">兩個平台都開啟網路搜尋，使用者位置設為臺灣臺北；其他參數使用預設值</td></tr>
+      <tr><td data-l="項目">提問主題</td><td data-l="設定">共 8 類：一般推薦、工作讀書、朋友聚會、精品手沖、甜點、平價、寵物友善、景觀戶外</td></tr>
+      <tr><td data-l="項目">問法</td><td data-l="設定">A 版：「某區有哪些…的咖啡廳？」；B 版：「想在某區找…，有推薦嗎？」。所有題目都不提店名</td></tr>
+      <tr><td data-l="項目">提問數量</td><td data-l="設定">正式提問共 1,344 則；另外挑選部分題目，同一題重複問 20 次，直接量出 AI 每次回答的變動</td></tr>
+      <tr><td data-l="項目">判讀方式</td><td data-l="設定">由兩家公司的模型（GPT-6 Luna、Claude Haiku 5.5）各自獨立判讀每則回答，找出推薦了哪些店、是否提到缺點</td></tr>
+      <tr><td data-l="項目">人工驗證</td><td data-l="設定">人工比對模型的判讀結果；另抽查 60 家被推薦的店是否真的存在</td></tr>
+    </tbody>
+  </table></div></figure>
+
+  <h3>2.3　指標定義</h3>
+  <figure class="t"><figcaption>表 2-3　主要指標</figcaption>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>指標</th><th>意義</th></tr></thead>
+    <tbody>
+      <tr><td data-l="指標">推薦率</td><td data-l="意義">某家店在某個平台的相關提問中，被推薦的次數比例，並附上 95% 信賴區間（真實值可能落在的範圍）</td></tr>
+      <tr><td data-l="指標">信度</td><td data-l="意義">重複測量時結果是否一致，範圍 0～1，越接近 1 越穩定，一般以 0.7 以上視為可接受。本研究以 Spearman-Brown 公式推估不同提問次數下的信度，並用實測資料分組驗證</td></tr>
+      <tr><td data-l="指標">名單重疊率</td><td data-l="意義">兩份推薦名單中相同店家所占的比例，範圍 0～1。例如 0.13 代表兩份名單只有約 13% 的店相同</td></tr>
+      <tr><td data-l="指標">嚴格／寬鬆比對</td><td data-l="意義">嚴格：店名統一格式後必須完全相同才算同一家，可區分不同分店；寬鬆：同一家店的不同分店或不同寫法，也算同一家</td></tr>
+      <tr><td data-l="指標">從未被推薦比例</td><td data-l="意義">核心店中，在兩個平台的所有提問裡都沒有被推薦過的店家比例</td></tr>
+    </tbody>
+  </table></div></figure>
+
+  <h3>2.4　建議的測量步驟</h3>
+  <figure class="t"><figcaption>表 2-4　AI 品牌能見度測量步驟</figcaption>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>步驟</th><th>做法</th><th>原因</th></tr></thead>
+    <tbody>
+      <tr><td data-l="步驟">1　定義候選店</td><td data-l="做法">使用外部名單（如營業登記）；沒有名單時，先試問 15～20 次建立候選名單</td><td data-l="原因">只用 5 次試問來推估，會把所需次數高估 2～7 倍（表 3-2）</td></tr>
+      <tr><td data-l="步驟">2　設計與提問</td><td data-l="做法">使用不提店名的情境題；各平台分開，每題問 5～10 次</td><td data-l="原因">只問 1 次信度不足，不同平台差異也很大（表 3-1、表 3-3）</td></tr>
+      <tr><td data-l="步驟">3　判讀與比對</td><td data-l="做法">由兩家公司的模型分別判讀；店名用嚴格與寬鬆兩種方式比對</td><td data-l="原因">避免單一模型的偏誤，並處理店名寫法不一致的問題（表 3-5）</td></tr>
+      <tr><td data-l="步驟">4　計算與驗證</td><td data-l="做法">計算推薦率、95% 信賴區間與信度，並人工抽查</td><td data-l="原因">讓數字附上誤差範圍，並確認推薦的店真實存在（表 3-6）</td></tr>
+    </tbody>
+  </table></div></figure>
+
+  <div class="pn"><a href="#abstract">← 1 研究摘要</a><a href="#results">3 研究結果 →</a></div>
+</section>
+
+<!-- 3 RESULTS -->
+<section class="page" id="results" hidden>
+  <h2>3　研究結果</h2>
+
+  <h3>3.1　RQ1 信度：同一題要問幾次</h3>
+  <figure class="t"><figcaption>表 3-1　提問次數與信度</figcaption>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>提問方式</th><th class="r">信度</th><th>說明</th></tr></thead>
+    <tbody>
+      <tr><td data-l="提問方式">每題問 1 次</td><td class="r" data-l="信度">0.30～0.46</td><td data-l="說明">不足以反映店家的真實能見度</td></tr>
+      <tr><td data-l="提問方式">每題問 5～10 次</td><td class="r" data-l="信度">0.7～0.9</td><td data-l="說明">建議的提問次數</td></tr>
+      <tr><td data-l="提問方式">同一題重問 16 次</td><td class="r" data-l="信度">0.87～0.93</td><td data-l="說明">適合評估單一店家</td></tr>
+      <tr><td data-l="提問方式">16 個不同題目各問 1 次</td><td class="r" data-l="信度">0.47～0.74</td><td data-l="說明">適合看整體分布，不適合評估單一店家（公式推算值）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tn">註：以同一題重問 20 次的實測資料估計。公式推估與直接分組驗證的結果相差不到 0.02，表示估計結果可靠。</p></figure>
+
+  <figure class="t"><figcaption>表 3-2　試問次數太少時的高估情形</figcaption>
+  <div class="scroll"><table>
+    <thead><tr><th>推估依據</th><th class="r">推估出的所需次數</th></tr></thead>
+    <tbody>
+      <tr><td>20 次實測資料</td><td class="r">5～10 次</td></tr>
+      <tr><td>只用 5 次試問</td><td class="r">9～42 次</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tn">註：只用少量試問來推估，會把所需次數高估 2～7 倍，造成不必要的成本。因此建議至少試問 15～20 次，或直接使用外部名單。</p></figure>
+
+  <h3>3.2　RQ2 跨平台可比較性：換問法、換平台差多少</h3>
+  <figure class="t"><figcaption>表 3-3　不同比較情境下的名單重疊率</figcaption>
+  <div class="scroll"><table>
+    <thead><tr><th>比較情境</th><th class="r">嚴格比對</th><th class="r">寬鬆比對</th></tr></thead>
+    <tbody>
+      <tr><td>Claude：同一題再問一次</td><td class="r">0.48</td><td class="r">0.54</td></tr>
+      <tr><td>OpenAI：同一題再問一次</td><td class="r">0.30</td><td class="r">0.44</td></tr>
+      <tr><td>換問法（A 版 vs B 版）</td><td class="r">0.34～0.37</td><td class="r">0.44～0.48</td></tr>
+      <tr><td>換平台（Claude vs OpenAI）</td><td class="r">0.13</td><td class="r">0.20</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tn">註：數值越高，代表兩份名單越相似。換平台造成的不一致，是同一題重問的 1.43～1.57 倍；即使排除名單長短的影響，換平台的重疊率仍比換問法低 0.13～0.28，差異達統計顯著（p &lt; 0.001）。</p></figure>
+
+  <figure class="t"><figcaption>表 3-4　推薦結果差異的來源（Shapley 分解）</figcaption>
+  <div class="scroll"><table>
+    <thead><tr><th>來源</th><th class="r">可解釋的比例</th></tr></thead>
+    <tbody>
+      <tr><td>平台與名單長度</td><td class="r">約 30%</td></tr>
+      <tr><td>問法</td><td class="r">2～5%</td></tr>
+      <tr><td>地區</td><td class="r">2～5%</td></tr>
+      <tr><td>主題</td><td class="r">2～5%</td></tr>
+      <tr><td>未解釋的部分</td><td class="r">約 60%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tn">註：此分析把推薦結果的差異，分攤到各個可能的因素上。平台與名單長度是最主要的來源，問法、地區、主題的影響都很小。未解釋的部分包含重問時的隨機變動，以及題目、店家本身的差異，不能全部視為 AI 的隨機性。</p></figure>
+
+  <h3>3.3　RQ3 效度：判讀與推薦是否正確</h3>
+  <figure class="t"><figcaption>表 3-5　判讀一致性</figcaption>
+  <div class="scroll"><table>
+    <thead><tr><th>比較對象</th><th class="r">一致率</th><th class="r">Cohen's κ</th></tr></thead>
+    <tbody>
+      <tr><td>兩個判讀模型之間（判斷是否推薦）</td><td class="r">94.7%</td><td class="r">0.744</td></tr>
+      <tr><td>人工判讀 vs 模型判讀（10 則回答）</td><td class="r">93.9%</td><td class="r">—</td></tr>
+      <tr><td>人工複查模型判為「不推薦」的回答（30 筆）</td><td class="r">96.7%</td><td class="r">—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tn">註：κ 是扣除碰巧一致之後的一致程度，0.6～0.8 一般視為高度一致。換用任一個判讀模型，結論方向都相同。人工複查 30 筆被判為「不推薦」的 Claude 回答，29 筆原文確實勸退、排除或說明已歇業（96.7%，95% 信賴區間 83.3%～99.4%），其中 17 筆與歇業有關；若把 1 筆資訊互相矛盾的也算錯，正確率為 93.3%。另外，「正面評價」的比例會因定義寬嚴相差 3～4 倍，因此評價部分改用定義較明確的「是否提到缺點」作為主要指標。</p></figure>
+
+  <figure class="t"><figcaption>表 3-6　被推薦店家的存在性抽查（n = 60）</figcaption>
+  <div class="scroll"><table>
+    <thead><tr><th>查核結果</th><th class="r">家數</th><th class="r">比例</th></tr></thead>
+    <tbody>
+      <tr><td>存在且資訊正確</td><td class="r">48</td><td class="r">80.0%</td></tr>
+      <tr><td>已歇業</td><td class="r">10</td><td class="r">16.7%</td></tr>
+      <tr><td>門牌有誤</td><td class="r">1</td><td class="r">1.7%</td></tr>
+      <tr><td>查無此店</td><td class="r">1</td><td class="r">1.7%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tn">註：依抽查結果推估，AI 推薦的店家約有 80～98% 實際存在；最常見的錯誤是推薦已經歇業的店。</p></figure>
+
+  <h3>3.4　應用：雙北咖啡店的 AI 能見度</h3>
+  <figure class="t"><figcaption>表 3-7　核心店的推薦概況（n = 124）</figcaption>
+  <div class="scroll"><table>
+    <thead><tr><th>指標</th><th class="r">數值</th></tr></thead>
+    <tbody>
+      <tr><td>兩個平台都從未推薦的店</td><td class="r">68.5%（85 / 124）</td></tr>
+      <tr><td>平均推薦率：Claude</td><td class="r">4.0%</td></tr>
+      <tr><td>平均推薦率：OpenAI</td><td class="r">2.6%</td></tr>
+      <tr><td>推薦率達 10% 以上的店</td><td class="r">14 家</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tn">註：每家店在每個平台各有 32 次被推薦的機會。</p></figure>
+
+  <figure class="t"><figcaption>表 3-8　各地區從未被推薦的核心店比例</figcaption>
+  <div class="scroll"><table>
+    <thead><tr><th>地區</th><th class="r">從未被推薦的比例</th></tr></thead>
+    <tbody>
+      <tr><td>臺北核心</td><td class="r">84%</td></tr>
+      <tr><td>臺北外圍</td><td class="r">71%</td></tr>
+      <tr><td>新北都會</td><td class="r">73%</td></tr>
+      <tr><td>新北非都會</td><td class="r">41%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tn">註：比例越高，代表該地區越多店從未被 AI 推薦。此為描述性結果，只呈現地區之間的差異，不推論造成差異的原因。</p></figure>
+
+  <div class="pn"><a href="#method">← 2 研究方法</a><a href="#discussion">4 討論與限制 →</a></div>
+</section>
+
+<!-- 4 DISCUSSION -->
+<section class="page" id="discussion" hidden>
+  <h2>4　討論與限制</h2>
+
+  <h3>4.1　和現有做法的比較</h3>
+  <figure class="t"><figcaption>表 4-1　現有做法的問題與本研究的建議</figcaption>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>現有做法</th><th>問題</th><th>本研究的建議（依據）</th></tr></thead>
+    <tbody>
+      <tr><td data-l="現有做法">每題只問一次</td><td data-l="問題">單次信度只有 0.30～0.46</td><td data-l="本研究的建議（依據）">每題在每個平台問 5～10 次，信度可達 0.7～0.9</td></tr>
+      <tr><td data-l="現有做法">用 5 次試問決定要問幾次</td><td data-l="問題">所需次數被高估 2～7 倍</td><td data-l="本研究的建議（依據）">試問 15～20 次，或直接使用外部名單</td></tr>
+      <tr><td data-l="現有做法">用多個題目各問一次來評估單一店家</td><td data-l="問題">單店信度只有 0.47～0.74</td><td data-l="本研究的建議（依據）">評估單一店家時，改為同一題重複問（信度 0.87～0.93）</td></tr>
+      <tr><td data-l="現有做法">把不同平台的數字直接比較或加總</td><td data-l="問題">換平台後名單只有 13% 相同</td><td data-l="本研究的建議（依據）">各平台分開計算、分開報告</td></tr>
+      <tr><td data-l="現有做法">AI 判讀結果不經驗證</td><td data-l="問題">「正面評價」比例會因定義相差 3～4 倍</td><td data-l="本研究的建議（依據）">由兩家公司的模型交叉判讀並人工檢查，評價改看「是否提到缺點」</td></tr>
+    </tbody>
+  </table></div></figure>
+
+  <h3>4.2　研究限制</h3>
+  <ul class="plain">
+    <li><b>產業</b>：只以咖啡店為測試對象，結論不宜直接套用到其他產業。</li>
+    <li><b>平台</b>：只測試兩個平台的 API。App 和 API 的推薦名單重疊率只有 0.18，因此本研究結果不能代表一般使用者在 App 上看到的內容。</li>
+    <li><b>時間</b>：資料只涵蓋兩天，尚未檢驗結果在不同時間是否穩定。</li>
+    <li><b>測量範圍</b>：只測量「回想」（AI 會不會主動推薦），尚未測量「辨識」（直接問 AI 是否認識這家店）。</li>
+    <li><b>驗證</b>：由他人進行的獨立人工驗證仍在進行中。</li>
+  </ul>
+
+  <h3>4.3　未來研究方向</h3>
+  <ul class="plain">
+    <li>在不同時間、不同產業重複測量，檢驗這套方法是否普遍適用。</li>
+    <li>直接點名詢問 AI 是否認識店家，補上「辨識」的測量。</li>
+    <li>研究 AI 的推薦是否會影響消費者對品牌的認知與實際選擇。</li>
+  </ul>
+
+  <div class="pn"><a href="#results">← 3 研究結果</a><a href="#resources">5 完整資料 →</a></div>
+</section>
+
+<!-- 5 RESOURCES -->
+<section class="page" id="resources" hidden>
+  <h2>5　完整資料</h2>
+
+  <h3>5.1　文件與展示</h3>
+  <figure class="t"><div class="scroll"><table class="stack">
+    <thead><tr><th>項目</th><th>內容</th><th>連結</th></tr></thead>
+    <tbody>
+      <tr><td data-l="項目">完整簡報</td><td data-l="內容">32 頁研究簡報，包含方法細節與附錄</td><td data-l="連結"><a href="https://claude.ai/artifact/NTT2F9y6vsNuhRGWWrNyPn">開啟簡報</a></td></tr>
+      <tr><td data-l="項目">AI 咖啡品鑑會</td><td data-l="內容">互動展示遊戲。使用研究中實際蒐集的 AI 回答，讓你親身體驗「AI 每次推薦都不一樣」</td><td data-l="連結"><a href="https://lighthearted-pavlova-3658a2.netlify.app">開始遊玩</a></td></tr>
+      <tr><td data-l="項目">完整書面報告</td><td data-l="內容">研究全文（第一版），含研究方法、統計分析細節與附錄</td><td data-l="連結"><a href="https://drive.google.com/file/d/1PbZYmYdaS9vme-XyKhW2EPrZgEBtUP8-/view?usp=drivesdk">開啟報告（PDF）</a></td></tr>
+    </tbody>
+  </table></div></figure>
+
+  <h3>5.2　應用工具：AI 能見度健檢（Claude Skill）</h3>
+  <p>把本研究的測量方法簡化成單一店家的健檢工具，提供兩種模式：</p>
+  <ul class="plain">
+    <li><b>對話模式</b>：每題只問 1 次，速度快；報告中會註明單次結果的信度只有約 0.30～0.46。</li>
+    <li><b>研究模式</b>：透過 API，每題在每個平台問 5～10 次，回報推薦機率與 95% 信賴區間。</li>
+  </ul>
+
+  <h3>5.3　參考文獻</h3>
+  <div class="refs">
+    <p>Aggarwal, P., et al. (2024). GEO: Generative engine optimization. <i>Proceedings of KDD ’24</i>.</p>
+    <p>Brown, W. (1910). Some experimental results in the correlation of mental abilities. <i>British Journal of Psychology, 3</i>(3), 296–322.</p>
+    <p>Chen, L., Weng, G., &amp; Moro, E. (2026). Large language models create an uneven informational layer over cities. arXiv:2607.06260.</p>
+    <p>House, J. (2026). Off-page signals have model-specific effects on generative AI search visibility. SSRN 6731878.</p>
+    <p>Keller, K. L. (1993). Conceptualizing, measuring, and managing customer-based brand equity. <i>Journal of Marketing, 57</i>(1), 1–22.</p>
+    <p>Pitenin, V. (2026). Invisible to the machine: Auditing AI restaurant, cafe, and bar recommendation against a complete market census. arXiv:2608.07069.</p>
+    <p>Spearman, C. (1910). Correlation calculated from faulty data. <i>British Journal of Psychology, 3</i>(3), 271–295.</p>
+  </div>
+
+  <div class="pn"><a href="#discussion">← 4 討論與限制</a><a href="#">回總覽 →</a></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">研究資料為事先蒐集，結論只代表雙北咖啡店。展示遊戲中的角色僅為示意，與 OpenAI、Anthropic 無關。</div></footer>
+
+<script>
+(function(){
+  var pages=['abstract','method','results','discussion','resources'];
+  var home=document.getElementById('home'), bar=document.querySelector('.bar'), header=document.querySelector('header.site');
+  function show(){
+    var id=(location.hash||'').slice(1);
+    var isPage=pages.indexOf(id)>-1;
+    home.hidden=isPage; bar.hidden=!isPage; header.hidden=isPage;
+    pages.forEach(function(p){document.getElementById(p).hidden=(p!==id);});
+    bar.querySelectorAll('a').forEach(function(a){
+      if(a.getAttribute('href')==='#'+id){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'});}
+      else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  show();
+})();
+</script>
+</body>
+</html>
