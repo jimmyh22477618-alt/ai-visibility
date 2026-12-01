@@ -66,6 +66,26 @@ ol.plain li,ul.plain li{margin-bottom:6px}
 .pn a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .refs p{font-size:14px;padding-left:2em;text-indent:-2em;margin-bottom:6px}
 .status{font-size:13px;color:var(--soft);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+/* self check */
+.form{display:grid;gap:6px;max-width:520px;margin:10px 0 18px}
+.form label{font-size:14px;font-weight:500;margin-top:8px}
+.form input,.form select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);width:100%;min-height:44px}
+.btn{font:inherit;font-size:15px;font-weight:500;padding:10px 18px;border:1px solid var(--ac);border-radius:8px;background:var(--paper);color:var(--ac);cursor:pointer;min-height:44px;margin-top:10px;justify-self:start}
+.btn:hover{background:var(--hl)}
+.err{font-size:14px;color:#b3261e;margin:4px 0 0;min-height:1em}
+.qbox{border:1px solid var(--rule);border-radius:10px;background:var(--paper);padding:12px 14px;margin:0 0 12px}
+.qbox .qt{font-size:13px;color:var(--soft);margin:0 0 4px}
+.qbox .qq{font-size:17px;margin:0 0 8px}
+.qbox .btn{margin-top:0;padding:6px 14px;min-height:40px}
+.log{border-top:1px solid var(--rule);padding:12px 0}
+.log .qt{font-weight:700;font-size:15px;margin:0 0 8px}
+.taps{display:flex;flex-wrap:wrap;gap:6px}
+.tap{font:inherit;font-size:14px;min-width:64px;min-height:44px;padding:4px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--soft);cursor:pointer;line-height:1.3}
+.tap.y{border-color:var(--ac);background:var(--hl);color:var(--ac);font-weight:700}
+.tap.n{color:var(--ink)}
+.res{border:1px solid var(--rule);border-radius:10px;background:var(--paper);padding:14px 16px;margin:0 0 12px}
+.res .big{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:700;margin:0 0 4px}
+pre.prompt{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.7;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin:0}
 footer{border-top:1px solid var(--rule);font-size:13px;color:var(--soft);padding:16px 0 28px}
 @media(max-width:600px){
   table{font-size:14px}
@@ -99,6 +119,7 @@ footer{border-top:1px solid var(--rule);font-size:13px;color:var(--soft);padding
   <a href="#results">3 研究結果</a>
   <a href="#discussion">4 討論與限制</a>
   <a href="#resources">5 完整資料</a>
+  <a href="#selfcheck">6 自己動手查</a>
 </div></nav>
 
 <main class="wrap">
@@ -111,6 +132,7 @@ footer{border-top:1px solid var(--rule);font-size:13px;color:var(--soft);padding
     <li><a href="#results"><span class="n">3</span><span><b>研究結果</b><span class="d">要問幾次、換平台差多少、AI 判讀準不準、雙北咖啡店概況</span></span><span class="go">›</span></a></li>
     <li><a href="#discussion"><span class="n">4</span><span><b>討論與限制</b><span class="d">和現有做法的比較、本研究的限制、未來方向</span></span><span class="go">›</span></a></li>
     <li><a href="#resources"><span class="n">5</span><span><b>完整資料</b><span class="d">完整簡報、互動遊戲、書面報告、參考文獻</span></span><span class="go">›</span></a></li>
+    <li><a href="#selfcheck"><span class="n">6</span><span><b>自己動手查</b><span class="d">用手機照四個步驟問 AI，看你的店會不會被推薦；下載 AI 能見度健檢 Skill</span></span><span class="go">›</span></a></li>
   </ul>
   <p class="hint">點選上方分類查看內容。</p>
 </section>
@@ -357,12 +379,8 @@ footer{border-top:1px solid var(--rule);font-size:13px;color:var(--soft);padding
     </tbody>
   </table></div></figure>
 
-  <h3>5.2　應用工具：AI 能見度健檢（Claude Skill）</h3>
-  <p>把本研究的測量方法簡化成單一店家的健檢工具，提供兩種模式：</p>
-  <ul class="plain">
-    <li><b>對話模式</b>：每題只問 1 次，速度快；報告中會註明單次結果的信度只有約 0.30～0.46。</li>
-    <li><b>研究模式</b>：透過 API，每題在每個平台問 5～10 次，回報推薦機率與 95% 信賴區間。</li>
-  </ul>
+  <h3>5.2　應用工具：AI 能見度健檢</h3>
+  <p>把本研究的測量方法簡化成單一店家的工具，提供快速健檢、自己動手查、研究模式三種做法。不用安裝的手機版和 Skill 下載都在 <a href="#selfcheck">6 自己動手查</a>。</p>
 
   <h3>5.3　參考文獻</h3>
   <div class="refs">
@@ -375,7 +393,106 @@ footer{border-top:1px solid var(--rule);font-size:13px;color:var(--soft);padding
     <p>Spearman, C. (1910). Correlation calculated from faulty data. <i>British Journal of Psychology, 3</i>(3), 271–295.</p>
   </div>
 
-  <div class="pn"><a href="#discussion">← 4 討論與限制</a><a href="#">回總覽 →</a></div>
+  <div class="pn"><a href="#discussion">← 4 討論與限制</a><a href="#selfcheck">6 自己動手查 →</a></div>
+</section>
+
+<!-- 6 SELF CHECK -->
+<section class="page" id="selfcheck" hidden>
+  <h2>6　自己動手查</h2>
+  <p class="lead">不用安裝，用手機就能做。照下面四步，用你平常用的 AI（ChatGPT、Gemini、Claude 都可以）看看它會不會推薦你的店。方法和本研究相同：同一題問好幾次，再看出現幾次。</p>
+
+  <h3>6.1　第一步：產生題目</h3>
+  <p>先輸入店家所在的地區和店的類型。題目<b>不會提到店名</b>，因為顧客不會指名問你，只會問「附近有什麼推薦」。</p>
+  <div class="form">
+    <label for="sc-area">地區（縣市＋鄉鎮市區）</label>
+    <input id="sc-area" type="text" placeholder="例如：台北市中山區" autocomplete="off">
+    <label for="sc-type">店的類型</label>
+    <select id="sc-type">
+      <option value="咖啡廳">咖啡廳</option>
+      <option value="早午餐店">早午餐店</option>
+      <option value="髮廊">髮廊</option>
+      <option value="寵物美容店">寵物美容店</option>
+      <option value="">其他（自己輸入）</option>
+    </select>
+    <div id="sc-other" hidden>
+      <label for="sc-cat">類型名稱（顧客平常怎麼說）</label>
+      <input id="sc-cat" type="text" placeholder="例如：健身房、牙醫診所" autocomplete="off">
+    </div>
+    <label for="sc-scene">顧客常見的使用情境</label>
+    <input id="sc-scene" type="text" autocomplete="off">
+    <p class="tn" style="margin-top:2px">要能接在「適合＿＿的」後面，例如「帶筆電工作或讀書」。不知道可以留空。</p>
+    <label for="sc-name">店名（選填，只用在最後一題）</label>
+    <input id="sc-name" type="text" placeholder="例如：○○咖啡 中山店" autocomplete="off">
+    <button id="sc-make" type="button" class="btn">產生題目</button>
+    <p id="sc-err" class="err" role="alert"></p>
+  </div>
+  <div id="sc-qs"></div>
+
+  <h3>6.2　第二步：問之前先設定好</h3>
+  <figure class="t"><div class="scroll"><table class="stack">
+    <thead><tr><th>要做的</th><th>為什麼</th></tr></thead>
+    <tbody>
+      <tr><td data-l="要做的"><b>每問一次都開新對話</b></td><td data-l="為什麼">同一個對話裡，AI 會記得前面說過的話，結果就不是獨立的</td></tr>
+      <tr><td data-l="要做的"><b>用臨時對話或無痕模式</b>，或先關掉記憶功能</td><td data-l="為什麼">AI 可能記得你以前問過自己的店，結果會偏高</td></tr>
+      <tr><td data-l="要做的"><b>題目一字不改，直接貼上</b></td><td data-l="為什麼">改了字就不是同一題，不能一起算</td></tr>
+      <tr><td data-l="要做的"><b>同一題、同一個 AI 問 <span class="sc-n">5</span> 次</b></td><td data-l="為什麼">AI 每次推薦的名單都不一樣；本研究發現只問一次很不準，問 5 次才比較可靠<span class="sc-n-note"></span></td></tr>
+      <tr><td data-l="要做的"><b>同一天問完</b></td><td data-l="為什麼">AI 參考的網路資料會變，隔太久就混進不同時間的結果</td></tr>
+      <tr><td data-l="要做的"><b>不同 AI 分開記</b></td><td data-l="為什麼">換一個 AI，名單只剩一到兩成相同，不能加在一起。先選顧客最常用的一個就好</td></tr>
+    </tbody>
+  </table></div></figure>
+
+  <h3>6.3　第三步：每問一次，記一次</h3>
+  <p>問完一次，回到這裡在下方點一下：AI 有推薦你的店點「有」，沒有就點「沒有」，點錯再點一次可以改。紀錄會留在這支手機上。</p>
+  <figure class="t"><div class="scroll"><table class="stack">
+    <thead><tr><th>AI 的回答</th><th>算不算被推薦</th></tr></thead>
+    <tbody>
+      <tr><td data-l="AI 的回答">「最推薦你的店，一定要去」</td><td data-l="算不算被推薦">算（首選）</td></tr>
+      <tr><td data-l="AI 的回答">「可以考慮：甲咖啡、你的店、乙咖啡」</td><td data-l="算不算被推薦">算。不需要出現「推薦」兩個字，在名單裡就算</td></tr>
+      <tr><td data-l="AI 的回答">「這區還有你的店，但我沒有實際資料」</td><td data-l="算不算被推薦">不算，只是提到</td></tr>
+      <tr><td data-l="AI 的回答">「你的店已經歇業」</td><td data-l="算不算被推薦">不算，而且資訊有錯，請盡快更新網路上的店家資料</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tn">順便留意 AI 有沒有說你的缺點。「咖啡偏酸、價格偏高」是缺點；「假日人多，建議平日去」只是提醒，不算缺點。</p></figure>
+  <div id="sc-log"><p class="tn">先在第一步產生題目。</p></div>
+
+  <h3>6.4　第四步：看結果</h3>
+  <div id="sc-res"><p class="tn">記錄後，結果會出現在這裡。</p></div>
+  <ul class="plain">
+    <li><b>先看資訊對不對</b>：AI 推薦的店約八到九成真的存在，最常見的錯誤是「已歇業」。地址、營業時間有錯，先更新 Google 商家資料、官網和社群帳號。</li>
+    <li><b>沒被推薦很常見</b>：本研究 124 家核心咖啡店中，68.5% 從沒被推薦過，不代表店不好。</li>
+    <li><b>一個月後再查一次</b>：用一模一樣的題目、同一個 AI、同樣的次數。差距要很大才算真的變了（例如 0 次變 4 次），1 次變 2 次可能只是運氣。</li>
+    <li>這是測量，不是排名，也不保證照做就會被推薦。</li>
+  </ul>
+
+  <h3>6.5　想用 AI 一次查完：AI 能見度健檢 Skill</h3>
+  <p>把本研究的方法做成 AI 可以直接執行的 Skill。安裝後說「AI 能見度健檢」就會開始，提供三種做法：</p>
+  <ul class="plain">
+    <li><b>快速健檢</b>：輸入店名，AI 在 1～3 分鐘內查完 8 題，產出報告（被推薦幾次、和同區店家比較、資訊對不對）。每題只問一次，適合快速了解。</li>
+    <li><b>自己動手查</b>：一步一步帶你做本頁的方法，也可以把 AI 的回答貼給它幫你數。</li>
+    <li><b>研究模式</b>：透過 Colab 與 API，每題獨立問 5～10 次；不是咖啡廳時會先試問 20 次，算出這個產業要問幾次。</li>
+  </ul>
+  <figure class="t"><div class="scroll"><table class="stack">
+    <thead><tr><th>使用的 AI</th><th>安裝方式</th></tr></thead>
+    <tbody>
+      <tr><td data-l="使用的 AI">Claude</td><td data-l="安裝方式">用電腦下載 <a href="ai-visibility-checkup_v4.skill" download>.skill 檔</a>，在 Claude 的設定中找到 Skills，上傳這個檔案。之後在對話中說「AI 能見度健檢」即可</td></tr>
+      <tr><td data-l="使用的 AI">ChatGPT、Codex、Gemini CLI、Cursor 等支援 Agent Skills 的工具</td><td data-l="安裝方式">下載 <a href="ai-visibility-checkup_v4.zip" download>zip 檔</a>並解壓縮，把 ai-visibility-checkup 資料夾放進該工具的 skills 資料夾（位置依各工具說明）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tn">Skill 採用開放的 Agent Skills 格式，會依 AI 的功能自動調整（例如沒有互動畫面時改用表格）。目前只在 Claude 上完整測試。</p></figure>
+
+  <h3>6.6　不想安裝：通用版提示詞</h3>
+  <p>複製下面的文字，填上店名，貼進任何有網路搜尋的 AI，就能做簡易版健檢。因為所有題目在同一個對話中完成、每題只問一次，結果比較粗略。</p>
+  <pre id="sc-prompt" class="prompt">請幫我做「AI 能見度健檢」簡易版。我的店是：【店名】（【縣市＋鄉鎮市區】）
+
+1. 先上網確認這家店的地址、所在的鄉鎮市區和店的類型。
+2. 出 6 題不提店名的題目，地區都用這家店所在的鄉鎮市區：一般推薦（兩種問法）、適合的使用情境（兩種問法）、主要特色、價格實惠。
+3. 每一題分別上網搜尋，只根據搜尋結果回答，列出推薦的店家。不要因為知道我的店就把它加進去或往前排。
+4. 用表格整理每一題：有沒有提到我的店、是首選還是選項之一、有沒有說缺點（「假日人多」這類提醒不算缺點）。
+5. 再搜尋我的店名，檢查地址、營業時間、價格、特色、聯絡方式是否正確，並指出錯誤。
+6. 最後用一句話總結。並提醒我：每題只問一次，結果只是快照；要看得準，同一題要開新對話問 5～10 次。</pre>
+  <button type="button" class="btn" data-copy="sc-prompt">複製提示詞</button>
+
+  <div class="pn"><a href="#resources">← 5 完整資料</a><a href="#">回總覽 →</a></div>
 </section>
 
 </main>
@@ -384,7 +501,7 @@ footer{border-top:1px solid var(--rule);font-size:13px;color:var(--soft);padding
 
 <script>
 (function(){
-  var pages=['abstract','method','results','discussion','resources'];
+  var pages=['abstract','method','results','discussion','resources','selfcheck'];
   var home=document.getElementById('home'), bar=document.querySelector('.bar'), header=document.querySelector('header.site');
   function show(){
     var id=(location.hash||'').slice(1);
@@ -399,6 +516,83 @@ footer{border-top:1px solid var(--rule);font-size:13px;color:var(--soft);padding
   }
   window.addEventListener('hashchange',show);
   show();
+})();
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var SCENE={'咖啡廳':'帶筆電工作或讀書','早午餐店':'上班前快速吃早餐','髮廊':'下班後晚上去','寵物美容店':'幫大型犬洗澡'};
+  var KEY='aivc-selfcheck-v1', st=null;
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function wilson(k,n){var z=1.959964,p=k/n,d=1+z*z/n,c=p+z*z/(2*n),h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[Math.max(0,(c-h)/d),Math.min(1,(c+h)/d)];}
+  function pc(x){return Math.round(x*100)+'%';}
+  function syncType(){
+    var t=$('sc-type').value; $('sc-other').hidden=!!t;
+    if(t&&(!$('sc-scene').value||$('sc-scene').dataset.auto)){ $('sc-scene').value=SCENE[t]||''; $('sc-scene').dataset.auto='1'; }
+    if(!t&&$('sc-scene').dataset.auto){ $('sc-scene').value=''; }
+  }
+  $('sc-type').addEventListener('change',syncType);
+  $('sc-scene').addEventListener('input',function(){delete this.dataset.auto;});
+  function build(area,cat,scene,name){
+    var qs=[{t:'題目 1（一般推薦）',q:area+'有哪些值得推薦的'+cat+'？',v:1}];
+    if(scene) qs.push({t:'題目 2（使用情境）',q:area+'有哪些適合'+scene+'的'+cat+'？',v:1});
+    else qs.push({t:'題目 2（價格）',q:area+'有哪些價格實惠、值得推薦的'+cat+'？',v:1});
+    qs.push({t:'題目 3（點名，問 1 次就好）',q:'請介紹'+area+'的'+(name||'【你的店名】')+'，包括地址、營業時間、價格、特色和聯絡方式。',v:0});
+    return qs;
+  }
+  function render(){
+    if(!st){return;}
+    var n=st.n;
+    document.querySelectorAll('.sc-n').forEach(function(e){e.textContent=n;});
+    document.querySelectorAll('.sc-n-note').forEach(function(e){e.textContent=st.cat==='咖啡廳'?'':'。你的類型本研究沒有驗證過，為了保險改問 10 次';});
+    var h='<p class="tn">每次都開新對話，複製題目貼上。</p>';
+    st.qs.forEach(function(q,i){h+='<div class="qbox"><p class="qt">'+esc(q.t)+(q.v?'：問 '+n+' 次':'')+'</p><p class="qq" id="sc-q'+i+'">'+esc(q.q)+'</p><button type="button" class="btn" data-copy="sc-q'+i+'">複製題目</button></div>';});
+    if(!st.name) h+='<p class="tn">題目 3 請把【你的店名】換成你的店名。問完對照你自己的正確資料，看地址、營業時間等有沒有錯。</p>';
+    $('sc-qs').innerHTML=h;
+    var lg='';
+    st.qs.forEach(function(q,i){ if(!q.v) return;
+      lg+='<div class="log"><p class="qt">'+esc(q.t)+'</p><div class="taps">';
+      for(var j=0;j<n;j++){var v=st.marks[i][j]||'';lg+='<button type="button" class="tap '+v+'" data-q="'+i+'" data-j="'+j+'" aria-label="第 '+(j+1)+' 次">第 '+(j+1)+' 次<br>'+(v==='y'?'有':v==='n'?'沒有':'—')+'</button>';}
+      lg+='</div></div>';});
+    lg+='<p class="tn"><button type="button" class="btn" id="sc-reset">清除紀錄重新開始</button></p>';
+    $('sc-log').innerHTML=lg;
+    var rs='';
+    st.qs.forEach(function(q,i){ if(!q.v) return;
+      var m=st.marks[i], k=0, t=0; for(var j=0;j<n;j++){ if(m[j]==='y'){k++;t++;} else if(m[j]==='n') t++; }
+      if(!t){rs+='<div class="res"><p class="qt">'+esc(q.t)+'</p><p class="tn" style="margin:0">還沒有紀錄。</p></div>';return;}
+      var w=wilson(k,t), r=k/t, lab=k===0?'這次沒有被推薦':r<0.5?'偶爾會出現':r<1?'常出現':'幾乎每次都出現';
+      var say=k===0?'顧客問的時候，大多看不到你。':r<0.5?'顧客問的時候，大多數時候看不到你。':r<1?'大部分顧客問的時候看得到你。':'這個 AI 幾乎每次都會推薦你。';
+      rs+='<div class="res"><p class="qt" style="font-size:13px;color:var(--soft);margin:0 0 4px">'+esc(q.t)+'</p><p class="big">'+(t<n?'目前看起來：':'')+lab+'</p><p style="margin:0 0 6px">'+say+'</p>'
+        +'<p class="tn" style="margin:0">問了 '+t+' 次，被推薦 '+k+' 次（推薦率 '+pc(r)+'）。只問這幾次，真正的機率大概在 '+pc(w[0])+'～'+pc(w[1])+' 之間'+(t<n?'；還沒問完 '+n+' 次，範圍會比較寬':'')+'。</p></div>';});
+    rs+='<p class="tn">每一題、每一個 AI 分開看，不要加在一起。</p>';
+    $('sc-res').innerHTML=rs;
+  }
+  $('sc-make').addEventListener('click',function(){
+    var area=$('sc-area').value.replace(/\s+/g,''), t=$('sc-type').value, cat=t||$('sc-cat').value.trim(), scene=$('sc-scene').value.trim(), name=$('sc-name').value.trim();
+    var e='';
+    if(!/[縣市].*[區市鎮鄉]$/.test(area)) e='地區請寫縣市＋鄉鎮市區，例如「台北市中山區」「新竹縣竹北市」。';
+    else if(!cat) e='請輸入店的類型。';
+    $('sc-err').textContent=e; if(e) return;
+    var n=cat==='咖啡廳'?5:10, qs=build(area,cat,scene,name);
+    st={area:area,cat:cat,scene:scene,name:name,n:n,qs:qs,marks:qs.map(function(){return [];})};
+    save(); render(); $('sc-qs').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest('.tap');
+    if(b&&st){var i=+b.dataset.q,j=+b.dataset.j,v=st.marks[i][j]||'';st.marks[i][j]=v===''?'y':v==='y'?'n':'';save();render();return;}
+    if(ev.target.id==='sc-reset'&&st){st.marks=st.qs.map(function(){return [];});save();render();return;}
+    var c=ev.target.closest('[data-copy]');
+    if(c){var txt=$(c.dataset.copy).textContent, old=c.textContent;
+      function done(){c.textContent='已複製';setTimeout(function(){c.textContent=old;},1500);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback();});}else fallback();
+      function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);}
+    }
+  });
+  syncType();
+  st=load();
+  if(st&&st.qs){ $('sc-area').value=st.area; var opt=[].some.call($('sc-type').options,function(o){return o.value===st.cat;}); $('sc-type').value=opt?st.cat:''; if(!opt)$('sc-cat').value=st.cat; $('sc-scene').value=st.scene; delete $('sc-scene').dataset.auto; $('sc-name').value=st.name||''; syncType(); render(); }
 })();
 </script>
 </body>
